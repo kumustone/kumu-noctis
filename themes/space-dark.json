@@ -156,7 +156,7 @@
       "terminal.background": "#1E2122",
       "terminal.foreground": "#b2b2b2",
       "terminalCursor.background": "#1E2122",
-      "terminalCursor.foreground": "#A2A2A2",
+      "terminalCursor.foreground": "#b2b2b2",
       "merge.border": "#292b2e00",
       "merge.currentContentBackground": "#4f97d722",
       "merge.currentHeaderBackground": "#4f97d744",

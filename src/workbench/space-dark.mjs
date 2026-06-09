@@ -257,7 +257,7 @@ export default (syntax) => {
       'terminal.background': '#1E2122',
       'terminal.foreground': '#b2b2b2',
       'terminalCursor.background': '#1E2122',
-      'terminalCursor.foreground': '#A2A2A2',
+      'terminalCursor.foreground': '#b2b2b2',
       // ---------------------------
       // Merge Conflicts
       // ---------------------------
