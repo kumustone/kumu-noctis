@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>Noctis Light - Variable Color Preview</title>
+   <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body {
+         font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+         background: #f5f5f5;
+         color: #333;
+         padding: 40px 20px;
+         line-height: 1.6;
+      }
+      h1 {
+         text-align: center;
+         margin-bottom: 10px;
+         font-size: 24px;
+      }
+      .subtitle {
+         text-align: center;
+         color: #666;
+         margin-bottom: 40px;
+         font-size: 14px;
+      }
+      .theme-section {
+         max-width: 1200px;
+         margin: 0 auto 50px auto;
+      }
+      .theme-title {
+         font-size: 18px;
+         font-weight: 600;
+         margin-bottom: 15px;
+         padding-left: 10px;
+         border-left: 4px solid #0095a8;
+      }
+      .comparison {
+         display: grid;
+         grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+         gap: 20px;
+      }
+      .card {
+         border-radius: 8px;
+         overflow: hidden;
+         box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      }
+      .card-header {
+         padding: 10px 15px;
+         font-size: 13px;
+         font-weight: 600;
+         background: #fff;
+         border-bottom: 1px solid rgba(0,0,0,0.05);
+      }
+      .code-block {
+         padding: 18px 20px;
+         font-family: "SF Mono", Monaco, "Cascadia Code", "Fira Code", "JetBrains Mono", monospace;
+         font-size: 14px;
+         line-height: 1.6;
+         white-space: pre;
+         overflow-x: auto;
+      }
+      .comment { font-style: italic; }
+   </style>
+</head>
+<body>
+
+<h1>Noctis Light 变量色优化预览</h1>
+<p class="subtitle">对比原始颜色、保守方案、精细方案在 Lux / Hibernus / Lilac 下的可读性差异</p>
+
+<script>
+const themes = [
+   {
+      name: "Noctis Lux",
+      bg: "#fef8ec",
+      fg: "#005661",
+      comment: "#8ca6a6",
+      keyword: "#ff5792",
+      string: "#00b368",
+      support: "#00bdd6",
+      function: "#0095a8",
+      annotation: "#b3694d",
+      number: "#5842ff",
+      originalVar: "#fa8900",
+      conservativeVar: "#c45c00",
+      refinedVar: "#c45c00"
+   },
+   {
+      name: "Noctis Hibernus",
+      bg: "#f4f6f6",
+      fg: "#005661",
+      comment: "#8ca6a6",
+      keyword: "#ff5792",
+      string: "#00b368",
+      support: "#00bdd6",
+      function: "#0095a8",
+      annotation: "#b3694d",
+      number: "#5842ff",
+      originalVar: "#fa8900",
+      conservativeVar: "#c45c00",
+      refinedVar: "#bf5700"
+   },
+   {
+      name: "Noctis Lilac",
+      bg: "#f2f1f8",
+      fg: "#0c006b",
+      comment: "#9995b7",
+      keyword: "#ff5792",
+      string: "#00b368",
+      support: "#00bdd6",
+      function: "#0095a8",
+      annotation: "#b3694d",
+      number: "#5842ff",
+      originalVar: "#fa8900",
+      conservativeVar: "#c45c00",
+      refinedVar: "#bf5700"
+   }
+];
+
+const codeLines = [
+   { tokens: [
+      { text: "fn ", cls: "keyword" },
+      { text: "zero_width_to_utf8_bytes", cls: "function" },
+      { text: "(", cls: "fg" },
+      { text: "zero_width_data", cls: "var" },
+      { text: ": &", cls: "fg" },
+      { text: "str", cls: "annotation" },
+      { text: ", ", cls: "fg" },
+      { text: "key", cls: "var" },
+      { text: ": &", cls: "fg" },
+      { text: "str", cls: "annotation" },
+      { text: ") -> ", cls: "fg" },
+      { text: "Vec", cls: "annotation" },
+      { text: "<", cls: "fg" },
+      { text: "u8", cls: "annotation" },
+      { text: "> {", cls: "fg" }
+   ]},
+   { tokens: [
+      { text: "    // 预分配一个合理大小的结果向量", cls: "comment" }
+   ]},
+   { tokens: [
+      { text: "    let ", cls: "keyword" },
+      { text: "mut ", cls: "keyword" },
+      { text: "result", cls: "var" },
+      { text: ": ", cls: "fg" },
+      { text: "Vec", cls: "annotation" },
+      { text: "<", cls: "fg" },
+      { text: "u8", cls: "annotation" },
+      { text: "> = ", cls: "fg" },
+      { text: "Vec", cls: "annotation" },
+      { text: "::", cls: "fg" },
+      { text: "new", cls: "function" },
+      { text: "();", cls: "fg" }
+   ]},
+   { tokens: [] },
+   { tokens: [
+      { text: "    // 每3个octal值转换为一个字节", cls: "comment" }
+   ]},
+   { tokens: [
+      { text: "    for ", cls: "keyword" },
+      { text: "chunk", cls: "var" },
+      { text: ": &[", cls: "fg" },
+      { text: "u8", cls: "annotation" },
+      { text: "] in ", cls: "fg" },
+      { text: "octal_bytes", cls: "var" },
+      { text: ".", cls: "fg" },
+      { text: "chunks", cls: "function" },
+      { text: "(", cls: "fg" },
+      { text: "chunk_size", cls: "var" },
+      { text: ": ", cls: "fg" },
+      { text: "3", cls: "number" },
+      { text: ") {", cls: "fg" }
+   ]},
+   { tokens: [
+      { text: "        let ", cls: "keyword" },
+      { text: "byte", cls: "var" },
+      { text: ": ", cls: "fg" },
+      { text: "u8", cls: "annotation" },
+      { text: " = (", cls: "fg" },
+      { text: "high", cls: "var" },
+      { text: " << ", cls: "fg" },
+      { text: "6", cls: "number" },
+      { text: ") | (", cls: "fg" },
+      { text: "mid", cls: "var" },
+      { text: " << ", cls: "fg" },
+      { text: "3", cls: "number" },
+      { text: ") | ", cls: "fg" },
+      { text: "low", cls: "var" },
+      { text: ";", cls: "fg" }
+   ]},
+   { tokens: [
+      { text: "        ", cls: "fg" },
+      { text: "result", cls: "var" },
+      { text: ".", cls: "fg" },
+      { text: "push", cls: "function" },
+      { text: "(", cls: "fg" },
+      { text: "byte", cls: "var" },
+      { text: ");", cls: "fg" }
+   ]},
+   { tokens: [
+      { text: "    }", cls: "fg" }
+   ]},
+   { tokens: [
+      { text: "}", cls: "fg" }
+   ]}
+];
+
+function renderToken(token, theme, varColor) {
+   let color;
+   if (token.cls === "var") color = varColor;
+   else if (token.cls === "fg") color = theme.fg;
+   else color = theme[token.cls];
+   return `<span style="color:${color}">${escapeHtml(token.text)}</span>`;
+}
+
+function escapeHtml(text) {
+   return text.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+}
+
+function buildCard(theme, label, varColor) {
+   const html = codeLines.map(line => {
+      if (line.tokens.length === 0) return "";
+      return line.tokens.map(t => renderToken(t, theme, varColor)).join("");
+   }).join("\n");
+   return `
+      <div class="card">
+         <div class="card-header">${label} <span style="color:${varColor};font-weight:700;margin-left:6px;">${varColor}</span></div>
+         <div class="code-block" style="background:${theme.bg};color:${theme.fg};">${html}</div>
+      </div>
+   `;
+}
+
+document.body.innerHTML += themes.map(theme => `
+   <div class="theme-section">
+      <div class="theme-title">${theme.name}</div>
+      <div class="comparison">
+         ${buildCard(theme, "原始颜色 (Original)", theme.originalVar)}
+         ${buildCard(theme, "保守方案 (Conservative)", theme.conservativeVar)}
+         ${buildCard(theme, "精细方案 (Refined)", theme.refinedVar)}
+      </div>
+   </div>
+`).join("");
+</script>
+
+</body>
+</html>

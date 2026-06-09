@@ -1,0 +1,82 @@
+#!/usr/bin/env python3
+"""Apply an iTerm color theme to the current session via OSC escape sequences.
+
+Usage:
+    iterm-theme <path-to.itermcolors>
+    iterm-theme Noctis
+    iterm-theme "Noctis Lux"
+
+Place this script in your PATH (e.g. ~/bin/iterm-theme).
+"""
+import plistlib
+import sys
+import os
+
+def rgb_to_hex(r, g, b):
+    return f"#{int(r*255):02x}{int(g*255):02x}{int(b*255):02x}"
+
+def send_osc(code, value):
+    sys.stdout.write(f"\033]{code};{value}\007")
+
+def apply_theme(path):
+    with open(path, 'rb') as f:
+        data = plistlib.load(f)
+
+    for key, val in data.items():
+        if not isinstance(val, dict):
+            continue
+        r = val.get('Red Component', 0)
+        g = val.get('Green Component', 0)
+        b = val.get('Blue Component', 0)
+        hex_color = rgb_to_hex(r, g, b)
+
+        if key == 'Background Color':
+            send_osc(11, hex_color)
+        elif key == 'Foreground Color':
+            send_osc(10, hex_color)
+        elif key == 'Cursor Color':
+            send_osc(12, hex_color)
+        elif key.startswith('Ansi '):
+            num = int(key.split()[1])
+            send_osc(f"4;{num}", hex_color)
+
+    sys.stdout.flush()
+
+def find_theme(name):
+    script_dir = os.path.dirname(os.path.realpath(__file__))
+    candidates = [
+        os.path.join(script_dir, f"{name}.itermcolors"),
+        os.path.join(script_dir, f"Noctis {name}.itermcolors"),
+        os.path.expanduser(f"~/itermcolors/{name}.itermcolors"),
+        os.path.expanduser(f"~/.config/iterm2/{name}.itermcolors"),
+    ]
+    for c in candidates:
+        if os.path.isfile(c):
+            return c
+    return None
+
+def main():
+    if len(sys.argv) != 2:
+        print(f"Usage: {sys.argv[0]} <theme-name-or-path>", file=sys.stderr)
+        sys.exit(1)
+
+    arg = sys.argv[1]
+    if os.path.isfile(arg):
+        path = arg
+    else:
+        path = find_theme(arg)
+        if path is None:
+            # try fuzzy match in script dir
+            script_dir = os.path.dirname(os.path.realpath(__file__))
+            for f in os.listdir(script_dir):
+                if f.endswith('.itermcolors') and arg.lower() in f.lower():
+                    path = os.path.join(script_dir, f)
+                    break
+        if path is None:
+            print(f"Theme not found: {arg}", file=sys.stderr)
+            sys.exit(1)
+
+    apply_theme(path)
+
+if __name__ == '__main__':
+    main()
