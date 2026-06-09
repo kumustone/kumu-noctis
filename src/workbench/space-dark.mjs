@@ -53,7 +53,7 @@ export default (syntax) => {
       'widget.shadow': '#00000055',
       'editor.background': '#292b2e',
       'editor.foreground': '#b2b2b2',
-      'editorLineNumber.foreground': '#4a4a55',
+      'editorLineNumber.foreground': '#5a5a65',
       'editorLineNumber.activeForeground': '#4f97d7',
       'editorCursor.foreground': '#d0d0d8',
       // ---------------------------
@@ -239,23 +239,23 @@ export default (syntax) => {
       // Integrated Terminal Colors
       // ---------------------------
       'terminal.ansiBlack': '#1E2022',
-      'terminal.ansiRed': '#CB6947',
-      'terminal.ansiGreen': '#74D55C',
-      'terminal.ansiYellow': '#A18417',
-      'terminal.ansiBlue': '#627AD3',
-      'terminal.ansiMagenta': '#91429D',
-      'terminal.ansiCyan': '#25919E',
-      'terminal.ansiWhite': '#A2A2A2',
-      'terminal.ansiBrightBlack': '#555E69',
-      'terminal.ansiBrightRed': '#FC4474',
-      'terminal.ansiBrightGreen': '#96E931',
-      'terminal.ansiBrightYellow': '#E89E0F',
-      'terminal.ansiBrightBlue': '#4083CD',
-      'terminal.ansiBrightMagenta': '#D358D5',
-      'terminal.ansiBrightCyan': '#22AABB',
-      'terminal.ansiBrightWhite': '#DFDFDF',
+      'terminal.ansiRed': '#e0211d',
+      'terminal.ansiGreen': '#20af81',
+      'terminal.ansiYellow': '#d19a66',
+      'terminal.ansiBlue': '#4f97d7',
+      'terminal.ansiMagenta': '#bc6ec5',
+      'terminal.ansiCyan': '#3aabb5',
+      'terminal.ansiWhite': '#b2b2b2',
+      'terminal.ansiBrightBlack': '#5a5a65',
+      'terminal.ansiBrightRed': '#ff4444',
+      'terminal.ansiBrightGreen': '#49e9a6',
+      'terminal.ansiBrightYellow': '#e4b781',
+      'terminal.ansiBrightBlue': '#74BAAC',
+      'terminal.ansiBrightMagenta': '#E697E6',
+      'terminal.ansiBrightCyan': '#49d6e9',
+      'terminal.ansiBrightWhite': '#d0d0d8',
       'terminal.background': '#1E2122',
-      'terminal.foreground': '#A2A2A2',
+      'terminal.foreground': '#b2b2b2',
       'terminalCursor.background': '#1E2122',
       'terminalCursor.foreground': '#A2A2A2',
       // ---------------------------
@@ -300,8 +300,9 @@ export default (syntax) => {
       'extensionButton.prominentBackground': '#5a6a70',
       'extensionButton.prominentForeground': '#c6c6c6',
       'extensionButton.prominentHoverBackground': '#3aabb5',
-      focusBorder: '#2a2b32',
+      focusBorder: '#4f97d7',
       foreground: '#b2b2b2',
+      disabledForeground: '#5a5a65',
       // ---------------------------
       // Panel
       // ---------------------------
@@ -337,12 +338,12 @@ export default (syntax) => {
       'scrollbar.shadow': '#00000044',
       'scrollbarSlider.activeBackground': '#4f97d7ad',
       'scrollbarSlider.background': '#4a4a555b',
-      'scrollbarSlider.hoverBackground': '#4f97d762',
+      'scrollbarSlider.hoverBackground': '#4f97d799',
       // ---------------------------
       // Git status colors in File Explorer
       // ---------------------------
       'gitDecoration.addedResourceForeground': '#20af81',
-      'gitDecoration.modifiedResourceForeground': '#d1951d',
+      'gitDecoration.modifiedResourceForeground': '#d19a66',
       'gitDecoration.deletedResourceForeground': '#e0211d',
       'gitDecoration.untrackedResourceForeground': '#4f97d7',
       'gitDecoration.ignoredResourceForeground': '#5a6a70',
@@ -435,11 +436,22 @@ export default (syntax) => {
       'minimapGutter.modifiedBackground': '#d1951d',
       'minimapGutter.deletedBackground': '#e0211d',
       'minimap.background': '#292b2e99',
+      // ---------------------------
+      // Contrast Borders (HC support)
+      // ---------------------------
+      contrastActiveBorder: '#4f97d7',
+      contrastBorder: '#1a1b20',
+      // ---------------------------
+      // Breadcrumb Focus
+      // ---------------------------
+      'breadcrumb.focusForeground': '#4f97d7',
    },
    tokenColors,
    semanticTokenColors: {
       function: { foreground: '#bc6ec5', fontStyle: 'bold' },
       method: { foreground: '#bc6ec5', fontStyle: 'bold' },
+      'function.defaultLibrary': { foreground: '#d2a8ff', fontStyle: 'bold' },
+      'method.defaultLibrary': { foreground: '#d2a8ff', fontStyle: 'bold' },
       namespace: '#4f97d7',
       class: '#4f97d7',
       enum: '#4f97d7',
@@ -448,17 +460,21 @@ export default (syntax) => {
       typeParameter: '#b888e2',
       parameter: '#b2b2b2',
       variable: '#ce537a',
+      'variable.readonly': '#79c0ff',
       property: '#ce537a',
+      'property.readonly': '#79c0ff',
       enumMember: '#d19a66',
       event: '#bc6ec5',
       decorator: '#b888e2',
       macro: '#e18254',
       label: '#b888e2',
-      comment: '#5a6a70',
+      comment: '#6a7a80',
       string: '#20af81',
       keyword: '#4f97d7',
       number: '#E697E6',
       regexp: '#20af81',
       operator: '#87afff',
+      '*.async': { fontStyle: 'italic' },
+      '*.declaration': { fontStyle: 'bold' },
    }
 };};

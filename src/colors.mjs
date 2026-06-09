@@ -176,7 +176,7 @@ export default {
       invalid: "#e3541c"
    },
    "space-dark": {
-      comment: "#5a6a70",
+      comment: "#6a7a80",
       text: "#b2b2b2",
       keyword: "#4f97d7",
       variable: "#ce537a",
