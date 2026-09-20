@@ -212,9 +212,9 @@ export default syntax => ({
     "terminal.ansiBrightMagenta": "#e798b3",
     "terminal.ansiBrightCyan": "#60dbeb",
     "terminal.ansiBrightWhite": "#becfda",
-    "terminal.background": "#051b29",
+    "terminal.background": "#062435",
     "terminal.foreground": "#becfda",
-    "terminalCursor.background": "#051b29",
+    "terminalCursor.background": "#062435",
     "terminalCursor.foreground": "#becfda",
     // ---------------------------
     // Merge Conflicts
